@@ -9,17 +9,19 @@ const router = useRouter()
 
 const canShowText = computed(() => showText().value)
 
+const displaySidebar = computed(() => !router.currentRoute.value.meta?.noSidebar)
+
 const startOffsetClass = computed(() => {
-  if (router.currentRoute.value.meta?.noSidebar) return 'start-0'
+  if (!displaySidebar.value) return 'start-0'
   if (canShowText.value) return 'start-250px'
   return 'start-100px'
 })
 </script>
 
 <template>
-  <div class="flex">
-    <Sidebar class="shrink-0" />
-    <div class="grow min-w-0 absolute" :class="startOffsetClass">
+  <div class="flex h-full">
+    <Sidebar v-if="displaySidebar" class="shrink-0" />
+    <div class="grow min-w-0 absolute flex flex-col s-full" :class="startOffsetClass">
       <RouterView />
     </div>
   </div>

@@ -1,6 +1,17 @@
 @import url(@unocss/reset/tailwind.css);
 @import url(./fonts.css);
 
+html {
+  height: 100vh;
+}
+
+body, #app {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  height: 100%;
+}
+
 /* Chrome, Safari, Edge, Opera */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {

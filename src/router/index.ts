@@ -9,6 +9,14 @@ const router = createRouter({
       component: () => import('@/views/index.vue'),
     },
     {
+      path: '/login',
+      name: 'login',
+      component: () => import('@/views/auth/login.vue'),
+      meta: {
+        noSidebar: true,
+      },
+    },
+    {
       path: '/test',
       name: 'Test',
       component: () => import('@/views/test.vue')

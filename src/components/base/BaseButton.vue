@@ -74,7 +74,7 @@ const props = withDefaults(defineProps<{
         :disabled="disabled"
     >
         <BaseIcon v-if="prependIcon" :src="prependIcon" class="s-5" />
-        <span class="mx-2 flex items-center justify-center">
+        <span class="mx-2 flex items-center justify-center grow">
             <slot />
         </span>
         <BaseIcon v-if="appendIcon" :src="appendIcon" class="s-5" />
